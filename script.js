@@ -242,18 +242,18 @@ document.addEventListener('DOMContentLoaded', () => {
             { keys: ['connect'], ans: `Yes. LinkedIn: <a href="${personalData.linkedin}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan)">${personalData.linkedin.replace('https://', '')}</a>` },
             { keys: ['linkedin'], ans: `<a href="${personalData.linkedin}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan)">${personalData.linkedin.replace('https://', '')}</a>` },
             { keys: ['contact', 'reach'], ans: `Email: <a href="mailto:${personalData.email}" style="color:var(--neon-cyan)">${personalData.email}</a> or LinkedIn: <a href="${personalData.linkedin}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan)">${personalData.linkedin.replace('https://', '')}</a>` },
+            { keys: ['platforms', 'practice', 'tryhackme', 'hack the box', 'htb'], ans: "TryHackMe and Hack The Box." },
             { keys: ['where', 'located', 'location'], ans: "Calicut, Kerala, India." },
             { keys: ['looking for', 'looking'], ans: "Entry-level cybersecurity roles, internships, and junior penetration testing opportunities." },
             { keys: ['tools'], ans: "Burp Suite, Nmap, Metasploit, Wireshark, Splunk, and TheHive." },
             { keys: ['operating systems', 'os', 'kali', 'windows'], ans: "Kali Linux (primary) and Windows 11." },
             { keys: ['python', 'programming'], ans: "Yes, Python for security scripting and automation." },
             { keys: ['frameworks', 'owasp'], ans: "OWASP Top 10." },
-            { keys: ['certifications', 'prepare', 'preparing', 'comptia', 'oscp'], ans: "CompTIA Security+ and OSCP." },
-            { keys: ['platforms', 'practice', 'tryhackme', 'hack the box', 'htb'], ans: "TryHackMe and Hack The Box." },
+            { keys: ['certification', 'certificate', 'cert', 'prepare', 'preparing', 'comptia', 'oscp'], ans: "CompTIA Security+ and OSCP." },
             { keys: ['internship', 'intern'], ans: "Yes, Varis Rahman is open to cybersecurity internships." },
             { keys: ['collaboration', 'collaborate'], ans: "Yes, open for cybersecurity collaboration and learning opportunities." },
-            { keys: ['work', 'github', 'repo'], ans: `GitHub: <a href="${personalData.github}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan)">${personalData.github}</a>` },
             { keys: ['professional experience', 'experience'], ans: "Varis Rahman is a fresher with hands-on lab practice experience." },
+            { keys: ['work', 'github', 'repo', 'repository', 'repositories'], ans: `GitHub: <a href="${personalData.github}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan)">${personalData.github}</a>` },
             { keys: ['learning', 'learn'], ans: "Advanced penetration testing, OWASP Top 10, and real-world attack simulation." },
             { keys: ['goal'], ans: "To become a professional penetration tester and security researcher." },
             { keys: ['skills', 'skill'], ans: "Ethical hacking, penetration testing, vulnerability assessment, web security, network security, bug bounty, red teaming, blue teaming, malware analysis, and digital forensics." },
@@ -265,7 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         for (const item of knowledgeBase) {
-            if (item.keys.some(key => query.includes(key))) {
+            // Whole words only (optional plural), so 'hi' doesn't match 'this' or 'os' match 'oscp'
+            if (item.keys.some(key => new RegExp(`\\b${key}s?\\b`).test(query))) {
                 response = item.ans;
                 break;
             }
