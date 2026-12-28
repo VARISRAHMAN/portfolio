@@ -68,63 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(typeWriter, 1000);
 
 
-    /* --- Binary Rain Background (Canvas) --- */
-    const canvas = document.getElementById('binary-canvas');
-    const ctx = canvas.getContext('2d');
-
-    let canvasWidth = window.innerWidth;
-    let canvasHeight = window.innerHeight;
-    canvas.width = canvasWidth;
-    canvas.height = canvasHeight;
-
-    const chars = '01';
-    const fontSize = 16;
-    let columns = canvasWidth / fontSize;
-    const drops = [];
-
-    for (let x = 0; x < columns; x++) {
-        drops[x] = 1;
-    }
-
-    // Respect reduced-motion preference: skip the animated rain entirely.
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rainInterval = null;
-
-    function drawBinaryRain() {
-        ctx.fillStyle = 'rgba(5, 10, 14, 0.05)'; // Fade effect
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-        ctx.fillStyle = '#00ff41'; // Neon green
-        ctx.font = fontSize + 'px "Fira Code", monospace';
-
-        for (let i = 0; i < drops.length; i++) {
-            const text = chars.charAt(Math.floor(Math.random() * chars.length));
-            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-            if (drops[i] * fontSize > canvasHeight && Math.random() > 0.975) {
-                drops[i] = 0;
-            }
-            drops[i]++;
-        }
-    }
-
-    if (!prefersReducedMotion) {
-        rainInterval = setInterval(drawBinaryRain, 50);
-    }
-
-    window.addEventListener('resize', () => {
-        canvasWidth = window.innerWidth;
-        canvasHeight = window.innerHeight;
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-        columns = canvasWidth / fontSize;
-        drops.length = 0;
-        for (let x = 0; x < columns; x++) {
-            drops[x] = 1;
-        }
-    });
-
-
     /* --- Intersection Observer for Scroll Animations --- */
     const hiddenElements = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
@@ -136,20 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.1 });
 
     hiddenElements.forEach((el) => observer.observe(el));
-
-
-    /* --- Cursor Glow Effect (skip on touch-only devices, it's mouse-only) --- */
-    const cursorGlow = document.querySelector('.cursor-glow');
-    if (cursorGlow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-            cursorGlow.style.left = `${x}px`;
-            cursorGlow.style.top = `${y}px`;
-        });
-    } else if (cursorGlow) {
-        cursorGlow.style.display = 'none';
-    }
 
 
     /* --- Mobile Navigation Toggle --- */
